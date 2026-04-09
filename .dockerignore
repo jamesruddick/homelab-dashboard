@@ -1,0 +1,11 @@
+# Git
+.git
+.gitignore
+
+# Build
+node_modules
+.env
+
+# Docker
+Dockerfile
+.dockerignore

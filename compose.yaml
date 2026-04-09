@@ -1,0 +1,9 @@
+services:
+  homelab-dashboard:
+    build: .
+    image: homelab-dashboard:latest
+    container_name: homelab-dashboard
+    ports:
+      - "8080:8080"
+    network_mode: bridge
+    restart: unless-stopped

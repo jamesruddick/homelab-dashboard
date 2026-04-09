@@ -1,0 +1,33 @@
+{
+  "name": "homelab-dashboard",
+  "version": "1.0.0",
+  "description": "Homelab Dashboard",
+  "homepage": "https://github.com/jamesbruddick/homelab-dashboard",
+  "bugs": {
+    "url": "https://github.com/jamesbruddick/homelab-dashboard/issues"
+  },
+  "license": "MIT",
+  "author": "jamesbruddick",
+  "main": "app.mjs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jamesbruddick/homelab-dashboard.git"
+  },
+  "scripts": {
+    "start": "node app.mjs",
+    "dev": "nodemon --ext mjs --quiet app.mjs",
+    "dev-format": "prettier . --write",
+    "dev-update": "ncu --interactive"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "npm-check-updates": "^20.0.0",
+    "prettier": "^3.8.1"
+  },
+  "engines": {
+    "node": ">=24.14.0"
+  }
+}

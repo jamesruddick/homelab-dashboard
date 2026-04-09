@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homelab Dashboard</title>
+    <link rel="icon" href="/icons/homelab.png" type="image/png" />
+    <link rel="stylesheet" href="css/index.css" />
+  </head>
+  <body>
+    <header>
+      <h1>homelab.net</h1>
+    </header>
+    <main class="grid">
+      <a href="http://arcane.homelab.net" class="card" data-url="http://arcane.homelab.net" target="_blank">
+        <div class="status-dot"></div>
+        <h2><img src="/icons/arcane.png" class="icon" alt="" />Arcane</h2>
+        <p>Real-time Docker container management.</p>
+      </a>
+      <a href="http://mempool.homelab.net" class="card" data-url="http://mempool.homelab.net" target="_blank">
+        <div class="status-dot"></div>
+        <h2><img src="/icons/mempool.png" class="icon" alt="" />Mempool</h2>
+        <p>Bitcoin network and block explorer.</p>
+      </a>
+      <a href="http://fbpk.homelab.net" class="card" data-url="http://fbpk.homelab.net" target="_blank">
+        <div class="status-dot"></div>
+        <h2><img src="/icons/fbpk.png" class="icon" alt="" />FBPK</h2>
+        <p>Find Bitcoin Private Keys</p>
+      </a>
+      <a href="http://open-webui.homelab.net" class="card" data-url="http://open-webui.homelab.net" target="_blank">
+        <div class="status-dot"></div>
+        <h2><img src="/icons/open-webui.png" class="icon" alt="" />Open-WebUI</h2>
+        <p>Interface for Ollama and LLM models.</p>
+      </a>
+      <a href="http://it-tools.homelab.net" class="card" data-url="http://it-tools.homelab.net" target="_blank">
+        <div class="status-dot"></div>
+        <h2><img src="/icons/it-tools.png" class="icon" alt="" />IT-Tools</h2>
+        <p>Collection of handy tools for developers.</p>
+      </a>
+      <a href="http://devdocs.homelab.net" class="card" data-url="http://devdocs.homelab.net" target="_blank">
+        <div class="status-dot"></div>
+        <h2><img src="/icons/devdocs.png" class="icon" alt="" />DevDocs</h2>
+        <p>Unified developer documentation browser.</p>
+      </a>
+    </main>
+    <script>
+      async function checkStatus(card) {
+        const url = card.getAttribute("data-url");
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3000);
+
+        try {
+          const response = await fetch(url, { signal: controller.signal });
+          clearTimeout(timeoutId);
+
+          if (response.ok || response.status === 403) {
+            updateUI(card, "online");
+          } else {
+            updateUI(card, "error");
+          }
+        } catch (err) {
+          clearTimeout(timeoutId);
+          if (err.name === "TypeError") {
+            updateUI(card, "online");
+          } else {
+            updateUI(card, "offline");
+          }
+        }
+      }
+
+      function updateUI(card, status) {
+        card.classList.remove("online", "offline", "error");
+        card.classList.add(status);
+      }
+
+      document.querySelectorAll(".card").forEach(checkStatus);
+      setInterval(() => document.querySelectorAll(".card").forEach(checkStatus), 60000);
+    </script>
+  </body>
+</html>
