@@ -9,7 +9,9 @@ const PORT = process.env.PORT || 8080;
 
 app.use(express.static(join(__dirname, "public")));
 
-app.listen(PORT, "0.0.0.0", () => console.log(`Homelab Dashboard live at http://localhost:${PORT}`));
+const server = app.listen(PORT, "0.0.0.0", () => 
+    console.log(`Homelab Dashboard live at http://localhost:${PORT}`)
+);
 
 const shutdown = () => {
 	console.log("Homelab Dashboard received shutdown signal. Closing active connections...");
