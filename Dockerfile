@@ -1,7 +1,11 @@
-FROM node:25-slim
-WORKDIR /home/node/app
-COPY --chown=node:node package*.json ./
-RUN npm i --omit=dev
-COPY --chown=node:node . .
+FROM dhi.io/node:24-debian13-dev AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+
+FROM dhi.io/node:24-debian13
+WORKDIR /app
+COPY --from=builder /app/node_modules ./node_modules
+COPY . .
 USER node
 CMD ["node", "app.mjs"]
