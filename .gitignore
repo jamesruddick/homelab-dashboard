@@ -1,2 +1,8 @@
-node_modules
-.env
+# Dependencies
+node_modules/
+
+# Runtime Data
+data/
+
+# OS Files
+.DS_Store

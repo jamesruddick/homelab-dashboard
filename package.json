@@ -1,34 +1,39 @@
 {
   "name": "homelab-dashboard",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Homelab Dashboard",
-  "homepage": "https://github.com/jamesbruddick/homelab-dashboard",
+  "homepage": "https://github.com/jamesruddick/homelab-dashboard",
   "bugs": {
-    "url": "https://github.com/jamesbruddick/homelab-dashboard/issues"
+    "url": "https://github.com/jamesruddick/homelab-dashboard/issues"
   },
   "license": "MIT",
-  "author": "jamesbruddick",
+  "author": "jamesruddick",
   "main": "app.mjs",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jamesbruddick/homelab-dashboard.git"
+    "url": "https://github.com/jamesruddick/homelab-dashboard.git"
   },
   "scripts": {
     "start": "node app.mjs",
-    "dev": "nodemon --ext mjs --quiet app.mjs",
-    "dev:format": "prettier . --write",
+    "dev": "nodemon --watch app.mjs --watch public --ext mjs,js,css,html --quiet app.mjs",
+    "dev:format": "biome format --write .",
+    "dev:lint": "biome lint .",
+    "dev:check": "biome check --write .",
     "dev:update": "ncu --interactive"
   },
   "dependencies": {
-    "@hono/node-server": "^2.0.4",
-    "hono": "^4.12.23"
+    "@hono/node-server": "^2.1.13",
+    "hono": "^5.0.3"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.11",
     "nodemon": "^3.1.14",
-    "npm-check-updates": "^22.2.3",
-    "prettier": "^3.8.3"
+    "npm-check-updates": "^23.1.1"
   },
   "engines": {
-    "node": ">=24.14.0"
+    "node": ">=24"
+  },
+  "allowScripts": {
+    "fsevents@2.3.3": true
   }
 }

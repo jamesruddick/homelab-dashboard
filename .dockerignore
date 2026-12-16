@@ -2,10 +2,20 @@
 .git
 .gitignore
 
-# Build
+# Dependencies
 node_modules
-.env
 
 # Docker
 Dockerfile
 .dockerignore
+compose.yaml
+
+# Runtime Data
+data
+
+# Docs & Tooling
+*.md
+biome.json
+
+# OS Files
+**/.DS_Store
